@@ -1,0 +1,27 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": ".",
+  "headers": [
+    {
+      "source": "/(.*)\\.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" },
+        { "key": "Clear-Site-Data", "value": "\"cache\"" }
+      ]
+    }
+  ],
+  "rewrites": [{ "source": "/:path((?!sw\\.js$|config\\.js$).*\\.js)", "destination": "/config.js" }],
+  "redirects": [
+    { "source": "/", "destination": "https://lawbot-public.vercel.app/", "permanent": false },
+    { "source": "/contact", "destination": "https://lawbot-public.vercel.app/", "permanent": false },
+    { "source": "/contact.html", "destination": "https://lawbot-public.vercel.app/", "permanent": false },
+    {
+      "source": "/:path((?!.*\\.js$|robots\\.txt$|naver4ad3b4033c241e8998bf0da4f91a4957\\.html$|18675a3c-d343-493d-a6ee-061094700bb3\\.txt$).*)",
+      "destination": "https://lawbot-public.vercel.app/:path*",
+      "permanent": false
+    }
+  ]
+}
